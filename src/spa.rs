@@ -63,9 +63,8 @@ mod tests {
 
     #[test]
     fn reads_existing_file() {
-        let dir = std::env::temp_dir().join("moca_spa_test");
-        fs::create_dir_all(&dir).unwrap();
-        let path = dir.join("index.html");
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("index.html");
         fs::write(&path, "<!doctype html><title>宮舞モカ</title>").unwrap();
         let html = read_index_html(&path).unwrap();
         assert!(html.contains("宮舞モカ"));

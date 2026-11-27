@@ -13,8 +13,9 @@ commit 前に手元で以下を通す。GitHub Actions は release の build と
   VOICEPEAK 本体を使った実機確認は [常駐制御](./voicepeak-resident.md) を参照。
 
   ```sh
-  c++ -std=c++17 -DMOCA_RESIDENT_TEST native/voicepeak_resident.cpp -o /tmp/moca-resident-test
-  /tmp/moca-resident-test
+  mkdir -p target
+  c++ -std=c++17 -DMOCA_RESIDENT_TEST native/voicepeak_resident.cpp -o target/moca-resident-test
+  target/moca-resident-test
   ```
 - 読みの確認: 判断 (読みの比較・違う語の特定・直し方の選択・繰り返しの打ち切り) は `src/reading.rs` の
   単体テストが、生成 AI と合成・聞き取りを台本どおりに答える偽物に替えて確かめる。
