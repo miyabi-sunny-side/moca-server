@@ -129,7 +129,7 @@ set-hook -g alert-bell 'run-shell "moca-notify \"#{session_name} が待ってま
 - [設定 (環境変数・感情分析 backend・読みの確認・カタカナ辞書)](./docs/config.md)
 - [キーボードショートカット](./docs/shortcuts.md)
 - [常駐化 (systemd)・自動更新](./docs/deploy.md)
-- [テスト (cargo test / Playwright E2E)](./docs/testing.md)
+- [テスト (cargo test / 画面の試験)](./docs/testing.md)
 
 ## 注意
 

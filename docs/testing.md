@@ -32,14 +32,14 @@ commit 前に手元で以下を通す。GitHub Actions は release の build と
   MOCA_LISTENER_UNDER_TEST=/path/to/moca-listen cargo test --locked --test moca_listen_output
   ```
 
-- クライアント側 (Svelte SPA): E2E テスト (Playwright + Chromium) を整備済み。
-  `client/` で `bun run test` を実行すると、`vite build && vite preview` を自動起動し
-  (バックエンド・VOICEPEAK は不要。全 API は `page.route` でモックする) 全テストが走る。
-  ブラウザ実体は Chromium (`~/.cache/ms-playwright`)。
+- クライアント側 (Svelte SPA): 画面の試験は jsdom の上で流す (browser を起こさない)。
+  `client/` で `bun install --frozen-lockfile && bun run test` を実行すると、vitest が全テストを流す。
+  バックエンド・VOICEPEAK は不要。サーバーの応答は `client/src/testing/server.ts` の偽物 (`fetch` の差し替え) が返し、
+  音声の再生・通知の SSE も `client/src/testing/page.ts` の代役に替える。
 
-## E2E のカバレッジ
+## 画面の試験のカバレッジ
 
-`client/tests/*.spec.js`、ファイル名の番号が下記項目に対応:
+`client/src/page/*.test.ts`、ファイル名の番号が下記項目に対応:
 
 1. 初回フォーカス: プロジェクト1件でもプロジェクト列先頭にフォーカスリングが出て、`j`/`k` が境界で停止しリングが消えないこと (`01-initial-focus`)
 2. `l` ガード: プロジェクト未選択・0行プロジェクトでフォーカスがプロジェクト列に残ること (`02-l-guard`)
@@ -54,10 +54,10 @@ commit 前に手元で以下を通す。GitHub Actions は release の build と
 11. `Space`: フォーカス中の対象を再生/停止 (プロジェクト列＝通し再生・台本列＝単発)、再度押下で停止 (`11-space-play`)
 12. `?`: ショートカット一覧モーダルを ? キー / フッターボタンから開閉、表示中は他ショートカット無効 (`12-help-modal`)
 13. プロジェクト列の `a`/`i`: 未選択プロジェクトも含めタイトル編集、キャレット位置・PATCH 内容・一覧反映 (`13-project-rename`)
-14. 作業タブ: タブ切替とショートカット無効、`page.clock` によるフェーズ遷移 (作業→休憩→「どうする?」で停止→ユーザーがもう1セット)、終了時のおつかれさま、節目・チャッター (独り言) の声かけ (`/say` への script JSON POST)、一時停止/再開の期限再計算、スリープ復帰の resync 潰し、LLM 声かけ (`/work/talk`) の成功経路と 502 フォールバック、おしゃべり「なし」(`14-work-tab`)
+14. 作業タブ: タブ切替とショートカット無効、URL との同期 (リロード・直リンク・戻る)、偽の時計によるフェーズ遷移 (作業→休憩→「どうする?」で停止→ユーザーがもう1セット)、終了時のおつかれさま、節目・チャッター (独り言) の声かけ (`/say` への script JSON POST)、一時停止/再開の期限再計算、スリープ復帰の resync 潰し、LLM 声かけ (`/work/talk`) の成功経路と 502 フォールバック、おしゃべり「なし」(`14-work-tab`)
 15. 辞書タブの vim 操作 (`15-dictionary-vim`)
 16. 読みの確認: ヘッダーの耳のボタンで確認を流し、行ごとの元の文・生成 AI の読み・聞き取った読み・直した表記を表示、直しを外す、確かめ直す (`force`)、始められない時の理由、再生が行の id を `/say` へ渡す事、直した行の印 (`16-reading-check`)
 
-## E2E では担保できないため、リリース前に手動確認する項目
+## 画面の試験では担保できないため、リリース前に手動確認する項目
 
 - ページをリロードした直後に `n` でメガホンが ON になり、通知音声が実際に再生されること (Safari 等の autoplay 制限下でも)

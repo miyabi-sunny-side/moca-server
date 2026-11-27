@@ -9,7 +9,7 @@
 // 導出する (NotifySubscribe の sleep 検出と同思想)。タブのスロットリングや
 // マシンのスリープで tick が止まっても、復帰時に期限超過分の遷移をまとめて
 // 消化する — そのとき節目イベントは溜め撃ちせず 'resync' 1 回に潰す。
-// Date.now() はこのモジュールに集約してあり、Playwright の page.clock で
+// Date.now() はこのモジュールに集約してあり、試験の偽の時計 (vi.useFakeTimers) で
 // そのままフェイクできる。
 
 const STORAGE_KEY = 'moca-work-timer';
